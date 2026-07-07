@@ -12,11 +12,11 @@
 <body>
 
 <div class="index-band" aria-hidden="true">
-  <span class="band-seg" style="--seg-color:var(--band-teaching)"></span>
-  <span class="band-seg" style="--seg-color:var(--band-neuro)"></span>
-  <span class="band-seg" style="--seg-color:var(--band-english)"></span>
-  <span class="band-seg" style="--seg-color:var(--band-uk)"></span>
-  <span class="band-seg" style="--seg-color:var(--band-others)"></span>
+  <span class="band-seg" data-section="teaching-learning"><span class="band-fill" style="--seg-color:var(--band-teaching)"></span></span>
+  <span class="band-seg" data-section="neuroscience"><span class="band-fill" style="--seg-color:var(--band-neuro)"></span></span>
+  <span class="band-seg" data-section="english-language"><span class="band-fill" style="--seg-color:var(--band-english)"></span></span>
+  <span class="band-seg" data-section="the-uk"><span class="band-fill" style="--seg-color:var(--band-uk)"></span></span>
+  <span class="band-seg" data-section="others"><span class="band-fill" style="--seg-color:var(--band-others)"></span></span>
 </div>
 
 <header class="site-header">
@@ -25,16 +25,16 @@
     <nav>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#teaching-learning"><span class="dot" style="--dot-color:var(--band-teaching)"></span>Teaching and Learning</a></li>
+        <li><a href="#teaching-learning">Teaching and Learning</a></li>
         <li class="dropdown">
-          <a href="#neuroscience"><span class="dot" style="--dot-color:var(--band-neuro)"></span>Neuroscience</a>
+          <a href="#neuroscience">Neuroscience</a>
           <ul class="dropdown-menu">
             <li><a href="#cognitive-bias"><span class="sense-num">1</span>Cognitive Bias</a></li>
             <li><a href="#some-videos"><span class="sense-num">2</span>Some Videos</a></li>
           </ul>
         </li>
         <li class="dropdown">
-          <a href="#english-language"><span class="dot" style="--dot-color:var(--band-english)"></span>English Language</a>
+          <a href="#english-language">English Language</a>
           <ul class="dropdown-menu">
             <li><a href="#auxiliary-verbs"><span class="sense-num">1</span>Auxiliary Verbs</a></li>
             <li><a href="#gerund"><span class="sense-num">2</span>Gerund</a></li>
@@ -46,7 +46,7 @@
           </ul>
         </li>
         <li class="dropdown">
-          <a href="#the-uk"><span class="dot" style="--dot-color:var(--band-uk)"></span>The UK</a>
+          <a href="#the-uk">The UK</a>
           <ul class="dropdown-menu">
             <li><a href="#uk-vs-gb"><span class="sense-num">1</span>The UK vs Great Britain</a></li>
             <li><a href="#london"><span class="sense-num">2</span>London</a></li>
@@ -54,7 +54,7 @@
             <li><a href="#places-to-know"><span class="sense-num">4</span>Places to Know</a></li>
           </ul>
         </li>
-        <li><a href="#others"><span class="dot" style="--dot-color:var(--band-others)"></span>Others</a></li>
+        <li><a href="#others">Others</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -96,25 +96,25 @@
         </div>
       </div>
       <ol class="entry-list">
-        <li class="entry reveal">
+        <li class="entry">
           <span class="entry-num">1</span>
           <div class="entry-body">
             <h3>Lesson Design</h3>
-            <p>Structuring lessons that balance input, practice, and production.</p>
+            <p><span class="field-tag">pedag.</span>Structuring lessons that balance input, practice, and production.</p>
           </div>
         </li>
-        <li class="entry reveal">
+        <li class="entry">
           <span class="entry-num">2</span>
           <div class="entry-body">
             <h3>Assessment &amp; Feedback</h3>
-            <p>Designing fair assessments and giving feedback that actually improves learning.</p>
+            <p><span class="field-tag">pedag.</span>Designing fair assessments and giving feedback that actually improves learning.</p>
           </div>
         </li>
-        <li class="entry reveal">
+        <li class="entry">
           <span class="entry-num">3</span>
           <div class="entry-body">
             <h3>Educational Technology</h3>
-            <p>Tools and platforms that make lessons more engaging and accessible.</p>
+            <p><span class="field-tag">tech.</span>Tools and platforms that make lessons more engaging and accessible.</p>
           </div>
         </li>
       </ol>
@@ -131,18 +131,18 @@
         </div>
       </div>
       <ol class="entry-list">
-        <li class="entry reveal" id="cognitive-bias">
+        <li class="entry" id="cognitive-bias">
           <span class="entry-num">1</span>
           <div class="entry-body">
             <h3>Cognitive Bias</h3>
-            <p>Mental shortcuts and blind spots — like confirmation bias and the recency effect — that quietly shape how students (and teachers) reason and remember.</p>
+            <p><span class="field-tag">psych.</span>Mental shortcuts and blind spots — like confirmation bias and the recency effect — that quietly shape how students (and teachers) reason and remember.</p>
           </div>
         </li>
-        <li class="entry reveal" id="some-videos">
+        <li class="entry" id="some-videos">
           <span class="entry-num">2</span>
           <div class="entry-body">
             <h3>Some Videos</h3>
-            <p>A curated list of talks and explainers on learning, memory, and the brain worth watching — add your favorites here.</p>
+            <p><span class="field-tag">media</span>A curated list of talks and explainers on learning, memory, and the brain worth watching — add your favorites here.</p>
           </div>
         </li>
       </ol>
@@ -159,53 +159,53 @@
         </div>
       </div>
       <ol class="entry-list">
-        <li class="entry reveal" id="auxiliary-verbs">
+        <li class="entry" id="auxiliary-verbs">
           <span class="entry-num">1</span>
           <div class="entry-body">
             <h3>Auxiliary Verbs</h3>
-            <p>Notes on "be," "do," and "have" as helping verbs — forming tenses, questions, and negatives.</p>
+            <p><span class="field-tag">gram.</span>Notes on "be," "do," and "have" as helping verbs — forming tenses, questions, and negatives.</p>
           </div>
         </li>
-        <li class="entry reveal" id="gerund">
+        <li class="entry" id="gerund">
           <span class="entry-num">2</span>
           <div class="entry-body">
             <h3>Gerund</h3>
-            <p>The -ing form used as a noun: when to use a gerund versus an infinitive, and common patterns.</p>
+            <p><span class="field-tag">gram.</span>The -ing form used as a noun: when to use a gerund versus an infinitive, and common patterns.</p>
           </div>
         </li>
-        <li class="entry reveal" id="three-column-verbs">
+        <li class="entry" id="three-column-verbs">
           <span class="entry-num">3</span>
           <div class="entry-body">
             <h3>3-Column Verbs</h3>
-            <p>Base form, past simple, and past participle — regular and irregular verb tables worth memorizing.</p>
+            <p><span class="field-tag">gram.</span>Base form, past simple, and past participle — regular and irregular verb tables worth memorizing.</p>
           </div>
         </li>
-        <li class="entry reveal" id="pronouns">
+        <li class="entry" id="pronouns">
           <span class="entry-num">4</span>
           <div class="entry-body">
             <h3>Pronouns</h3>
-            <p>Subject, object, possessive, and reflexive pronouns, plus common learner mistakes.</p>
+            <p><span class="field-tag">gram.</span>Subject, object, possessive, and reflexive pronouns, plus common learner mistakes.</p>
           </div>
         </li>
-        <li class="entry reveal" id="brit-vs-am">
+        <li class="entry" id="brit-vs-am">
           <span class="entry-num">5</span>
           <div class="entry-body">
             <h3>Brit vs Am English</h3>
-            <p>Spelling, vocabulary, and pronunciation differences between British and American English.</p>
+            <p><span class="field-tag">usage</span>Spelling, vocabulary, and pronunciation differences between British and American English.</p>
           </div>
         </li>
-        <li class="entry reveal" id="similar-words">
+        <li class="entry" id="similar-words">
           <span class="entry-num">6</span>
           <div class="entry-body">
             <h3>Similar Words in Languages</h3>
-            <p>Cognates and false friends across English, Italian, and other languages.</p>
+            <p><span class="field-tag">etym.</span>Cognates and false friends across English, Italian, and other languages.</p>
           </div>
         </li>
-        <li class="entry reveal" id="academic-english">
+        <li class="entry" id="academic-english">
           <span class="entry-num">7</span>
           <div class="entry-body">
             <h3>Academic English</h3>
-            <p>Formal register, hedging language, and structure for academic writing and papers.</p>
+            <p><span class="field-tag">style</span>Formal register, hedging language, and structure for academic writing and papers.</p>
           </div>
         </li>
       </ol>
@@ -222,32 +222,32 @@
         </div>
       </div>
       <ol class="entry-list">
-        <li class="entry reveal" id="uk-vs-gb">
+        <li class="entry" id="uk-vs-gb">
           <span class="entry-num">1</span>
           <div class="entry-body">
             <h3>The UK vs Great Britain</h3>
-            <p>Untangling the UK, Great Britain, and England — what each name actually refers to and why people mix them up.</p>
+            <p><span class="field-tag">geog.</span>Untangling the UK, Great Britain, and England — what each name actually refers to and why people mix them up.</p>
           </div>
         </li>
-        <li class="entry reveal" id="london">
+        <li class="entry" id="london">
           <span class="entry-num">2</span>
           <div class="entry-body">
             <h3>London</h3>
-            <p>Notes on the capital — neighborhoods, landmarks, and everyday life.</p>
+            <p><span class="field-tag">geog.</span>Notes on the capital — neighborhoods, landmarks, and everyday life.</p>
           </div>
         </li>
-        <li class="entry reveal" id="some-universities">
+        <li class="entry" id="some-universities">
           <span class="entry-num">3</span>
           <div class="entry-body">
             <h3>Some Universities</h3>
-            <p>A look at notable UK universities — history, reputation, and what makes each distinct.</p>
+            <p><span class="field-tag">inst.</span>A look at notable UK universities — history, reputation, and what makes each distinct.</p>
           </div>
         </li>
-        <li class="entry reveal" id="places-to-know">
+        <li class="entry" id="places-to-know">
           <span class="entry-num">4</span>
           <div class="entry-body">
             <h3>Places to Know</h3>
-            <p>Cities, regions, and landmarks worth understanding beyond the postcard view.</p>
+            <p><span class="field-tag">geog.</span>Cities, regions, and landmarks worth understanding beyond the postcard view.</p>
           </div>
         </li>
       </ol>
@@ -264,11 +264,11 @@
         </div>
       </div>
       <ol class="entry-list">
-        <li class="entry reveal">
+        <li class="entry">
           <span class="entry-num">1</span>
           <div class="entry-body">
             <h3>Miscellaneous Notes</h3>
-            <p>Ideas and observations that don't fit neatly elsewhere — add your own topics here.</p>
+            <p><span class="field-tag">misc.</span>Ideas and observations that don't fit neatly elsewhere — add your own topics here.</p>
           </div>
         </li>
       </ol>

@@ -5,7 +5,6 @@
   --surface: #f8f7f2;
   --ink: #17181c;
   --ink-muted: #5a5b54;
-  --rule: #cecca0;
   --rule: #cfcdbe;
   --focus-ring: #17181c;
 
@@ -90,36 +89,44 @@ h1, h2, h3 {
   border-radius: 2px;
 }
 
-/* Top index band — a "printed" strip encoding the site's five domains */
+/* Top index band — a reading-progress ribbon, not a decoration.
+   Each segment fills as you scroll through its matching section, like a
+   bookmark ribbon marking how far into the notebook you've read. */
 .index-band {
   display: flex;
   height: 5px;
   width: 100%;
+  background: var(--rule);
+  position: sticky;
+  top: 0;
+  z-index: 101;
 }
 
 .band-seg {
   flex: 1;
-  background: var(--seg-color);
-  transform: scaleX(0);
-  transform-origin: left;
-  animation: growIn 0.6s ease-out forwards;
+  position: relative;
+  overflow: hidden;
 }
 
-.band-seg:nth-child(1) { animation-delay: 0s; }
-.band-seg:nth-child(2) { animation-delay: 0.08s; }
-.band-seg:nth-child(3) { animation-delay: 0.16s; }
-.band-seg:nth-child(4) { animation-delay: 0.24s; }
-.band-seg:nth-child(5) { animation-delay: 0.32s; }
+.band-fill {
+  position: absolute;
+  inset: 0;
+  width: calc(var(--fill, 0) * 100%);
+  background: var(--seg-color);
+  transition: width 0.2s linear;
+}
 
-@keyframes growIn {
-  to { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  .band-fill {
+    transition: none;
+  }
 }
 
 /* Header */
 .site-header {
   border-bottom: 1px solid var(--rule);
   position: sticky;
-  top: 0;
+  top: 5px;
   background: rgba(239, 238, 230, 0.94);
   backdrop-filter: blur(6px);
   z-index: 100;
@@ -167,16 +174,6 @@ h1, h2, h3 {
 
 .nav-links > li > a:hover {
   opacity: 0.6;
-}
-
-.dot {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--dot-color);
-  margin-right: 8px;
-  flex-shrink: 0;
 }
 
 .nav-toggle {
@@ -346,7 +343,7 @@ h1, h2, h3 {
 }
 
 /* Colophon */
-.colophon {
+.section.colophon {
   padding: var(--sp-5) 0;
 }
 
@@ -431,6 +428,14 @@ h1, h2, h3 {
   margin: 0;
   color: var(--ink-muted);
   max-width: 640px;
+}
+
+.field-tag {
+  font-family: var(--font-mono);
+  font-style: italic;
+  font-size: 0.78rem;
+  color: var(--band);
+  margin-right: 6px;
 }
 
 /* Buttons — a stamped, utilitarian mark */

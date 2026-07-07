@@ -35,3 +35,43 @@ if ("IntersectionObserver" in window && revealEls.length) {
   );
   revealEls.forEach((el) => observer.observe(el));
 }
+
+// Reading-progress ribbon: each segment fills as the reader scrolls
+// through its matching section, like a bookmark ribbon through a book.
+const bandSegs = document.querySelectorAll(".band-seg");
+if (bandSegs.length) {
+  const segments = Array.from(bandSegs)
+    .map((seg) => ({
+      fill: seg.querySelector(".band-fill"),
+      section: document.getElementById(seg.dataset.section),
+    }))
+    .filter((s) => s.fill && s.section);
+
+  let ticking = false;
+
+  const indexBand = document.querySelector(".index-band");
+
+  function updateBand() {
+    const stickyOffset =
+      document.querySelector(".site-header").offsetHeight +
+      indexBand.offsetHeight;
+    segments.forEach(({ fill, section }) => {
+      const rect = section.getBoundingClientRect();
+      const sectionTop = rect.top + window.scrollY - stickyOffset;
+      const progress = (window.scrollY - sectionTop) / rect.height;
+      fill.style.setProperty("--fill", Math.min(1, Math.max(0, progress)));
+    });
+    ticking = false;
+  }
+
+  function requestUpdate() {
+    if (!ticking) {
+      requestAnimationFrame(updateBand);
+      ticking = true;
+    }
+  }
+
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate);
+  updateBand();
+}
