@@ -19,3 +19,19 @@ contactForm.addEventListener("submit", (e) => {
   formNote.textContent = "Thanks! This form isn't connected yet — hook it up to an email service or backend to receive messages.";
   contactForm.reset();
 });
+
+const revealEls = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window && revealEls.length) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+  );
+  revealEls.forEach((el) => observer.observe(el));
+}
